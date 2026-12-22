@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
@@ -7,9 +8,10 @@ def home():
     question = ""
 
     if request.method == "POST":
-        question = request.form.get("question", "")
+        question = request.form.get("question", "").strip()
 
     return render_template("index.html", question=question)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
